@@ -120,7 +120,7 @@ if (!defined('WEBPATH')) die();
 	</script>
 	<?php } ?>
 
-	<?php if (($_zp_gallery_page == 'image.php') || ($_zenpage_news_enabled && is_NewsArticle())) { ?>
+	<?php if ($_zp_gallery_page == 'image.php' || ($_zp_gallery_page == 'news.php' && $_zenpage_news_enabled && is_NewsArticle())) { ?>
 	<script type="text/javascript">
 	//<![CDATA[
 		<?php
@@ -266,7 +266,7 @@ if (!defined('WEBPATH')) die();
 						<?php } ?>
 						<?php if ((!zp_loggedin()) && (extensionEnabled('register_user'))) { ?>
 							<li>
-								<?php printRegisterURL(gettext('Register')); ?>
+								<?php registerUser::printLink(gettext('Register')); ?>
 							</li>
 						<?php } ?>
 						</ul>

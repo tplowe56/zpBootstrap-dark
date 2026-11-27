@@ -48,8 +48,11 @@ class ThemeOptions {
 			cacheManager::addDefaultSizedImageSize();
 			$img_wmk = getOption('fullimage_watermark') ? getOption('fullimage_watermark') : null;
 			$thumb_wmk = getOption('Image_watermark') ? getOption('Image_watermark') : null;
+			$img_effect = getOption('image_gray') ? 'gray' : null;
+			$thumb = null; // was undefined (so already null); defined to stop the PHP warning
 			cacheManager::addCacheSize($me, NULL, getOption('zpB_album_thumb_width'), getOption('zpB_album_thumb_height'), getOption('zpB_album_thumb_width'), getOption('zpB_album_thumb_height'), NULL, NULL, NULL, $thumb_wmk, $img_effect, false);
-			cacheManager::addCacheSize($me, NULL, 1000, 500, 1000, 500, NULL, NULL, NULL, $img_wmk, $img_effect, false);
+			cacheManager::addCacheSize($me, NULL, 1000, NULL, NULL, NULL, NULL, NULL, NULL, $img_wmk, $img_effect, false);
+			cacheManager::addCacheSize($me, NULL, NULL, NULL, 360, 360, 180, 180, $thumb, $img_wmk, $img_effect, false);
 		}
 
 		if (class_exists('menu_manager')) {
@@ -59,7 +62,7 @@ class ThemeOptions {
 				array('type' => 'galleryindex', 'title' => gettext('Gallery'), 'link' => '', 'show' => 1, 'nesting' => 0),
 				array('type' => 'menufunction', 'title' => gettext('Pages'), 'link' => 'printPageMenu("list-top", "", "active", "", "", "", 0, false);', 'show' => 1, 'nesting' => 0),
 			);
-			createMenuIfNotExists($menuitems, 'zpBootstrap');
+			createMenuIfNotExists($menuitems, 'zpBootstrap-dark');
 		}
 	}
 
@@ -164,7 +167,7 @@ class ThemeOptions {
 				'type' => OPTION_TYPE_CHECKBOX,
 				'desc' =>
 					gettext_th('Check this if you want to use the "menu_manager" plugin if enabled to use a custom menu instead of the standard one.', $me) .
-					'<p class="notebox">' . gettext_th('<strong>Note:</strong> A custom menu named "zpBootstrap" is used automatically. You can change this custom menu in "menu" tab.', $me) . '</p>'),
+					'<p class="notebox">' . gettext_th('<strong>Note:</strong> A custom menu named "zpBootstrap-dark" is used automatically. You can change this custom menu in "menu" tab.', $me) . '</p>'),
 		);
 	}
 
