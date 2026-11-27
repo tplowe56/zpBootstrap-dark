@@ -49,10 +49,8 @@ class ThemeOptions {
 			$img_wmk = getOption('fullimage_watermark') ? getOption('fullimage_watermark') : null;
 			$thumb_wmk = getOption('Image_watermark') ? getOption('Image_watermark') : null;
 			$img_effect = getOption('image_gray') ? 'gray' : null;
-			$thumb = null; // was undefined (so already null); defined to stop the PHP warning
 			cacheManager::addCacheSize($me, NULL, getOption('zpB_album_thumb_width'), getOption('zpB_album_thumb_height'), getOption('zpB_album_thumb_width'), getOption('zpB_album_thumb_height'), NULL, NULL, NULL, $thumb_wmk, $img_effect, false);
-			cacheManager::addCacheSize($me, NULL, 1000, NULL, NULL, NULL, NULL, NULL, NULL, $img_wmk, $img_effect, false);
-			cacheManager::addCacheSize($me, NULL, NULL, NULL, 360, 360, 180, 180, $thumb, $img_wmk, $img_effect, false);
+			cacheManager::addCacheSize($me, NULL, 1000, 500, 1000, 500, NULL, NULL, NULL, $img_wmk, $img_effect, false);
 		}
 
 		if (class_exists('menu_manager')) {
