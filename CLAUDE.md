@@ -11,6 +11,8 @@
 - There is no build step: saving a file changes the site as soon as the page is reloaded.
 - Theme files are deployed to live sites by copying them by hand.
 - After changing `themeoptions.php`, open the theme's options page in the admin once, so cache sizes and the menu are registered again.
+- Translation files must be named after the theme's folder: `locale/<lang>/LC_MESSAGES/zpBootstrap-dark.mo` (and `.po`). `i18n::gettext_th()` uses the folder name as the gettext domain, so the upstream name `zpBootstrap.mo` is never loaded. If the folder is renamed, rename these files too.
+- `readme.htm` (English and French) states the Zenphoto 1.7 requirement and the changes from upstream; keep it in step with the code.
 
 ## Theme map
 - `index.php` loads `home.php` (slider of random images plus latest news) when the option `zpB_homepage` is on. Otherwise it loads `gallery.php`.
