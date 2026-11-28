@@ -22,9 +22,9 @@
 - `functions.php`:
   - forces some plugin options
   - turns on mobileTheme
-  - sets thumbnail sizes for mobile and desktop
+  - sets one set of thumbnail sizes for all devices (350 thumb, 720×360 album thumb; changed from upstream 2026-11-27, commit 55e7685)
   - holds the helpers `my_checkPageValidity`, `zpB_getRandomImages` and `zpB_hasNextNewsPage`.
-- `themeoptions.php`: admin options, cacheManager sizes, and the menu_manager menu named `zpBootstrap-dark`.
+- `themeoptions.php`: admin options, cacheManager sizes, and the menu_manager menu named `zpBootstrap` (shared by dark, light and min, as upstream).
 - `theme_description.php`: the theme's name and description in the admin.
 - Asset folders: `css/`, `js/`, `fonts/`, `images/`, `locale/`. There is no build step. `package.json` only installs Prettier for formatting, and `node_modules` is gitignored.
 
@@ -32,7 +32,7 @@
 - They are mostly CSS: `css/bootstrap.css` **and** `css/bootstrap.min.css` were edited directly, so always change both together. The rest is in `css/zpBootstrap.css` and the fancybox CSS.
 - PHP changes compared with the base theme:
   - `image.php` and `inc_print_image_thumb.php`: removed the double caption.
-  - `themeoptions.php` and `theme_description.php`: theme name and menu name.
+  - `theme_description.php`: theme name. (The menu name stays `zpBootstrap`, as upstream.)
 - To compare with the base theme: `diff -rq ../zpBootstrap . -x .git -x node_modules`
 
 ## Repositories and remotes (state on 2026-11-26)
@@ -92,21 +92,21 @@ Goal: the cache manager should pre-build exactly the set of files the site uses,
 
 **Zenphoto core bug (report upstream, not a theme issue):** the cache manager pre-builds the admin's thumbnails as `_110_thumb` and `_135_thumb` (`cacheManager.php` lines 107-108). The admin requests `w110`/`h110` and `w135`/`h135` according to the photo's shape (`getAdminThumbSizes` in `admin-functions-layout.php`), so they never match for non-square images. The suggested fix is for the admin to use the plain size.
 
-**Target set per image:**
-- admin: 40 crop, 80 crop, 110, 135
-- theme: 220 thumbnail, 1000 image page, 360×180 album thumbnail, 1000×500 slider
-- the theme sizes may change if the phone switch is dropped
+**Done 2026-11-27 (commit 55e7685, same in light and min):** one size set for all devices; the cache manager now builds exactly: admin 40 crop, 80 crop; theme 350 thumb, 720×360 album thumb (`_thumb`), 1000 image page, and 1000×500 slider only when `zpB_homepage` is on.
+- Still wasted/missing (Zenphoto core, issue filed by the owner): `_110_thumb`/`_135_thumb` built but unused; `_w135_thumb`/`_h135_thumb` needed but not built.
+- `_400_admin` (crop panel) cannot be pre-cached: `admin-thumbcrop.php` uses `getImageProcessorURI()` and `i.php` always re-processes admin requests.
+- Old 220 and 360×180 cache files are still on disk; the owner chose not to purge yet.
 
-**Cleanup:** the cache manager's options page still lists sizes from old theme names (`zpBootstrapDark`, `zpBootstrap-dk`) and from themes that are no longer used (liberatus, zpbase, garland, zenpage, zpMobile). They should be deleted.
+**Cleanup:** the cache manager's options page still lists sizes from old theme names (`zpBootstrapDark`, `zpBootstrap-dk`) and from themes that are no longer used (liberatus, zpbase, garland, zenpage, zpMobile). The owner chose to keep them (2026-11-27).
 
-**Other bug:** `inc_header.php:200` prints the menu named `zpBootstrap`, but `themeoptions.php` creates `zpBootstrap-dark`.
+**Menu (fixed 2026-11-28):** all three variants create and print the shared menu `zpBootstrap` (`inc_header.php:200`), as upstream. The owner chose one shared menu over a menu per variant. The stray `zpBootstrap-dark` menu was deleted; its 2 rows are backed up in `zp-data/backup-menu-zpBootstrap-dark-2026-11-28.sql`.
 
 ## History notes
 - 2026-11-26, commit 431d3f1:
   - Committed the hand-copied upstream fixes.
   - Defined `$img_effect` (taken from the `image_gray` option, as upstream does) in `themeoptions.php`.
   - Defined `$thumb` as null. It was undefined before, so the behavior didn't change. What the third `addCacheSize` line was meant to do is unclear.
-- `CLAUDE.md` is deliberately left uncommitted. The owner chose to keep it on this computer only.
+- `CLAUDE.md` is committed to this repository (since 2026-11-28).
 
 ## Working rules
 - Never commit, push or change remotes without asking the owner first.
