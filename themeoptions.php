@@ -92,7 +92,7 @@ class ThemeOptions {
 				array('type' => 'galleryindex', 'title' => gettext('Gallery'), 'link' => '', 'show' => 1, 'nesting' => 0),
 				array('type' => 'menufunction', 'title' => gettext('Pages'), 'link' => 'printPageMenu("list-top", "", "active", "", "", "", 0, false);', 'show' => 1, 'nesting' => 0),
 			);
-			createMenuIfNotExists($menuitems, 'zpBootstrap-dark');
+			createMenuIfNotExists($menuitems, 'zpBootstrap');
 		}
 	}
 
@@ -197,7 +197,7 @@ class ThemeOptions {
 				'type' => OPTION_TYPE_CHECKBOX,
 				'desc' =>
 					i18n::gettext_th('Check this if you want to use the "menu_manager" plugin if enabled to use a custom menu instead of the standard one.', $me) .
-					'<p class="notebox">' . i18n::gettext_th('<strong>Note:</strong> A custom menu named "zpBootstrap-dark" is used automatically. You can change this custom menu in "menu" tab.', $me) . '</p>'),
+					'<p class="notebox">' . i18n::gettext_th('<strong>Note:</strong> A custom menu named "zpBootstrap" is used automatically. You can change this custom menu in "menu" tab.', $me) . '</p>'),
 		);
 	}
 
