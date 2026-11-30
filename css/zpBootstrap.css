@@ -689,3 +689,32 @@ div.buttons button {
   animation-name: reveal;
   animation-direction: reverse;
 }
+/*
+ * CHANGED FROM UPSTREAM: dropdown menus in the dark menu bar
+ * (user icon: Login / Register / Logout, language flags, custom menu sub-items).
+ * bootstrap.min.css has a dark dropdown background (#444) but keeps Bootstrap's
+ * dark text (#333) and white hover, so the items were almost unreadable.
+ * These colors match the menu bar (.navbar-inverse).
+ * Below 992px Bootstrap shows dropdowns inline in the collapsed menu and its own
+ * more specific rules still apply there.
+ */
+.navbar-inverse .dropdown-menu {
+  background-color: #222222;
+  border-color: #080808;
+}
+
+.navbar-inverse .dropdown-menu > li > a {
+  color: #9d9d9d;
+}
+
+.navbar-inverse .dropdown-menu > li > a:hover,
+.navbar-inverse .dropdown-menu > li > a:focus {
+  color: #ffffff;
+  background-color: #080808;
+}
+
+/* upstream's 52px width is meant for the icon-only item; inside the dropdown it
+   cut the Login/Logout row short, so the hover background stopped mid-word */
+.dropdown-menu > #admin {
+  width: auto;
+}
