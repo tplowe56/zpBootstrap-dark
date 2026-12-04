@@ -84,8 +84,9 @@
 
 ## Zenphoto core builds differ between sites
 - "1.7a" is a pre-release whose files changed over time. Two installs labelled 1.7a can contain different code, so the version number doesn't tell you whether they match.
-- Zenphoto issue #1542 (fixed upstream in zenphoto/zenphoto commit d864be6): some builds have `hasImages()` calling `getTotalPages(true)`, which breaks album pages and infinite-scroll pagination. The fix is `hasImages($one_image_page = false)` passing the value through.
-- Theme files that call `hasImages()` / `hasAlbums()` can break pages on a site whose core build has that bug. Before uploading theme changes to a site, make sure its core is up to date.
+- Zenphoto issue #1542: some builds have `hasImages()` calling `getTotalPages(true)`. The upstream fix (zenphoto/zenphoto commit d864be6) added a parameter, `hasImages($one_image_page = false)`, but the default is still wrong: it counts image pages too, so plain `hasImages()` is never true and no image thumbs show (seen with master of 2026-12-01).
+- The theme therefore always calls **`hasImages(2)`** (count album pages only). This cannot help on builds with `getTotalPages(true)` hard-coded, because they ignore the argument. The fix that works on every build is in core: `$imagestart = getTotalPages(2);` in `hasImages()` (`zp-core/template-functions/template-functions-album.php`). A core upgrade overwrites it, so check that line after each one.
+- Before uploading theme changes to a site, make sure its core has the classes the theme uses (`i18n`, `filter`); older 1.7a builds do not.
 
 ## Image sizes and the cache manager
 Goal: the cache manager pre-builds exactly the files the site uses, so no page view has to generate an image.
