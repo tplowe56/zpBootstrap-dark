@@ -52,12 +52,16 @@
 
 ## Repositories
 - This theme: github.com/tplowe56/zpBootstrap-dark, branch `main`. Light and min are separate repositories (tplowe56/zpBootstrap-light, tplowe56/zpBootstrap-min).
-- The history was flattened at commit 76cdc5a ("delete previous history"), so it shares **no git history** with zenphoto/zpBootstrap. `git merge` from upstream cannot work. Compare instead, with an `upstream` remote pointing to zenphoto/zpBootstrap:
+- The history was flattened at commit 76cdc5a ("delete previous history"), then linked back to zenphoto/zpBootstrap with a merge commit that changed no files ("Link history to upstream", upstream a6dcc84). Upstream updates can now be merged, with an `upstream` remote pointing to zenphoto/zpBootstrap:
   ```
   git fetch upstream
-  git diff HEAD upstream/master -- '*.php'
+  git log --oneline HEAD..upstream/master
+  git switch -c upstream-update
+  git merge upstream/master
   ```
-  Then copy relevant changes in by hand, and into light and min too.
+  Settle conflicts (keep the parts marked `CHANGED FROM UPSTREAM` and the colors), check the site in the browser, then merge the branch into `main`. Merge normally: never squash or rebase the link commit or an upstream merge, or Git loses the connection.
+- `bootstrap.min.css` has very long lines, so almost any upstream change to it will conflict. Keep this theme's version and redo the upstream change by hand, in `bootstrap.css` too.
+- Light and min are not linked to upstream. Copy relevant changes into them by hand.
 - A full-history fork also exists at github.com/tplowe56/zpBootstrap, which is useful for following upstream commits.
 - A Zenphoto core upgrade never overwrites a theme folder with a custom name. The theme is safe from upgrades, but it never receives upstream fixes automatically.
 
